@@ -13,6 +13,7 @@ Player::Player(){
 
     float relative_angle = -FOV / 2;
 
+    // Создаём лучи: первый смотрит на пол-FOV влево, дальше по всему углу обзора
     for (int i = 0; i < NUM_RAYS; i++){
         My_rays.push_back(My_ray(relative_angle,i));
         relative_angle += DELTA_RAY_ANGLE;
@@ -41,6 +42,7 @@ void Player::update(){
     if(IsKeyDown(KEY_A)){
         angle+=0.03;
     }
+    // W — шаг вперёд по направлению взгляда (cos/sin дают компоненты вектора)
     if(IsKeyDown(KEY_W)){
         x_pl += cos(angle) * speed;
         y_pl -= sin(angle) * speed;

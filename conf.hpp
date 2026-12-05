@@ -3,6 +3,7 @@
 #include<math.h>
 #include<numbers>
 
+// Число пи
 #define pi 3.14159265358979323846
 
 // Угол обзора игрока (радианы): 90 градусов
@@ -29,6 +30,7 @@ const int county = 15;
 const int screen_w = countx * gridsize;
 const int screen_h = county * gridsize;
 
+// Коэффициент перспективы: переводит расстояние до стены в высоту колонки на экране
 const float coef = screen_h / (2*tan(FOV/2));
 
 // Цвет сетки

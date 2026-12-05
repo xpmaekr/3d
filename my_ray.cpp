@@ -2,15 +2,17 @@
 #include "dependences.hpp"
 
 // Луч задаётся только относительным углом; distance заполнится в update
+// Конструктор: расстояние по умолчанию, номер колонки на экране
 My_ray::My_ray(float local_relative_angle, int num):relative_angle(local_relative_angle){
     distance = 100;
     number = num;
 }
 
-// Рисует луч: конец на расстоянии distance в направлении (relative_angle + angle_pl).
-// В raylib ось Y направлена вниз, поэтому y уменьшается.
+// Рисует вертикальную колонку стены (режим 3D).
+// Чем ближе стена, тем больше distance -> меньше high, колонка выше и шире.
+// x — номер колонки, растянутый на всю ширину экрана.
 void My_ray::render(float x_pl, float y_pl, float angle_pl){
-    float high = coef * gridsize/distance;
+    float high = coef * gridsize/distance; // высота колонки: ближе — выше
     DrawRectangle(screen_w * 1.0 / NUM_RAYS * number, (screen_h - high) / 2, screen_w * 1.0 / NUM_RAYS, high, WHITE);
 }
 
