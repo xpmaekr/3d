@@ -14,9 +14,6 @@ int main() {
         BeginDrawing();
         ClearBackground(BLACK);
 
-        rendergrid();   // сетка
-        renderwalls();  // стены
-
         player.render(); // игрок и направление взгляда
         player.update(); // управление
 
